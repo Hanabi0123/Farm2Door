@@ -14,3 +14,11 @@ Build command: `bash build.sh`
 Start command: `gunicorn config.wsgi:application`
 
 Important: the blueprint uses Render's free database plan where available. Free database expiry and limits may change; verify current pricing/retention. Uploaded media is not persistent on the default filesystem. Configure a persistent disk or object storage before relying on user-uploaded product photos.
+
+
+## Create the first administrator on Render Free (no Shell required)
+1. In your Render web service, open **Environment**.
+2. Add `ADMIN_USERNAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`. Use a strong unique password.
+3. Save changes and trigger a new deploy. The build script creates the administrator in the configured database if that username does not already exist.
+4. After a successful deploy, remove `ADMIN_PASSWORD` from Environment (you may remove the other two variables too). The account remains in the database.
+5. Sign in at `/login/`. If the username already existed before this deployment, the script will not change its password; choose a new unused username or use the account's existing password.
